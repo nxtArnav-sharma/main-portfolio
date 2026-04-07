@@ -1,0 +1,176 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================
+   THEME VARIABLES
+========================= */
+
+:root {
+  /* Light Mode (fallback) */
+  --background: #ffffff;
+  --background-secondary: #f5f5f5;
+
+  --foreground: #0a0a0a;
+
+  --text-primary: #0a0a0a;
+  --text-secondary: #525252;
+
+  --accent: #6366f1;
+  --accent-rgb: 99, 102, 241;
+  --accent-foreground: #ffffff;
+
+  /* Spacing Scale */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 3rem;
+  --spacing-xl: 5rem;
+  --spacing-2xl: 8rem;
+  --spacing-3xl: 12rem;
+}
+
+.dark {
+  /* Dark Mode (Primary Design) */
+  --background: #050505;
+  --background-secondary: #121212;
+
+  --foreground: #fafafa;
+
+  --text-primary: #fafafa;
+  --text-secondary: #a3a3a3;
+
+  --accent: #8b5cf6;
+  --accent-rgb: 139, 92, 246;
+  --accent-foreground: #ffffff;
+}
+
+/* =========================
+   BASE LAYER
+========================= */
+
+@layer base {
+
+  /* Lenis Smooth Scroll Compatibility */
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  .lenis.lenis-scrolling iframe {
+    pointer-events: none;
+  }
+
+  /* Base Body Styling */
+
+  body {
+    @apply bg-background text-text-primary antialiased;
+    font-feature-settings: "ss01", "ss02", "cv01", "cv02";
+    cursor: none;
+  }
+
+  /* Mobile Cursor Fix */
+
+  @media (max-width: 768px) {
+    body {
+      cursor: auto;
+    }
+  }
+
+  /* Selection Styling */
+
+  ::selection {
+    background: rgba(var(--accent-rgb), 0.35);
+    color: white;
+  }
+
+  /* Scrollbar Styling */
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(var(--accent-rgb), 0.35);
+    border-radius: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(var(--accent-rgb), 0.55);
+  }
+
+  /* =========================
+     TYPOGRAPHY SYSTEM
+  ========================= */
+
+  h1,
+  .hero-title {
+    @apply text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-[1.1];
+  }
+
+  h2,
+  .section-title {
+    @apply text-3xl md:text-5xl font-bold tracking-tight leading-tight;
+  }
+
+  p,
+  .body-text {
+    @apply text-base md:text-lg text-text-secondary leading-relaxed;
+  }
+
+  .label-small {
+    @apply text-xs font-medium uppercase tracking-widest text-text-secondary;
+  }
+}
+
+/* =========================
+   COMPONENT UTILITIES
+========================= */
+
+@layer components {
+
+  /* Premium Container */
+
+  .container-custom {
+    @apply mx-auto px-6 md:px-12 max-w-[1440px] w-full;
+  }
+
+  /* Section Spacing */
+
+  .section-padding {
+    @apply py-spacing-xl md:py-spacing-2xl;
+  }
+
+  /* Glass Card */
+
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl;
+  }
+
+  /* Gradient Accent */
+
+  .gradient-accent {
+    background: radial-gradient(
+      circle at center,
+      rgba(var(--accent-rgb), 0.25),
+      transparent 70%
+    );
+  }
+}
