@@ -82,8 +82,11 @@
   }
 
   @media (min-width: 769px) {
-    body {
-      cursor: none;
+    body,
+    a,
+    button,
+    [role="button"] {
+      cursor: none !important;
     }
   }
 

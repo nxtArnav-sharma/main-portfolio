@@ -191,9 +191,7 @@ function RobotParticles() {
       <bufferGeometry>
         <bufferAttribute
           attach="attributes-position"
-          count={count}
-          array={currentPositions}
-          itemSize={3}
+          args={[currentPositions, 3]}
         />
       </bufferGeometry>
       <PointMaterial
