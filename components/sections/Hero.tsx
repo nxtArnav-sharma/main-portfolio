@@ -50,7 +50,7 @@ export default function Hero() {
         >
           {/* 1. Label */}
           <motion.p variants={itemVariants} className="label-small mb-spacing-sm">
-            Backend Engineer
+            Backend Developer & AI Engineer
           </motion.p>
 
           {/* 2. Title */}

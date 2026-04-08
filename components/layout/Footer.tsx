@@ -1,5 +1,6 @@
 "use client";
-"use client";
+
+import React from "react";
 
 function GithubIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
@@ -32,17 +33,17 @@ function MailIcon(props: React.SVGProps<SVGSVGElement>) {
 const socialLinks = [
   {
     name: "GitHub",
-    href: "https://github.com/yourusername",
+    href: "https://github.com/nxtArnav-sharma",
     icon: GithubIcon,
   },
   {
     name: "LinkedIn",
-    href: "https://linkedin.com/in/yourusername",
+    href: "https://www.linkedin.com/in/arnav-sharma-86a1b91b8/",
     icon: LinkedinIcon,
   },
   {
     name: "Email",
-    href: "mailto:hello@example.com",
+    href: "mailto:sharma.arnavsh6@gmail.com",
     icon: MailIcon,
   },
 ];

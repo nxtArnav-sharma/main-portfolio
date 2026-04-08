@@ -33,7 +33,7 @@ export default function ContactSection() {
           {/* Contact Buttons */}
           <div className="flex flex-col md:flex-row items-center justify-center gap-6 pt-spacing-md">
             <motion.a
-              href="mailto:your-email@example.com"
+              href="mailto:sharma.arnavsh6@gmail.com"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               className="w-full md:w-auto"
@@ -47,7 +47,7 @@ export default function ContactSection() {
             </motion.a>
 
             <motion.a
-              href="https://github.com/yourusername"
+              href="https://github.com/nxtArnav-sharma"
               target="_blank"
               rel="noopener noreferrer"
               whileHover={{ scale: 1.05 }}

@@ -31,7 +31,7 @@ export const projects: Project[] = [
     id: "3",
     title: "Discord Admin Bot",
     description: "Automated moderation and administration bot for Discord servers, featuring robust command systems and user management.",
-    image: "https://images.unsplash.com/photo-1614680376593-902f74cf0d41?q=80&w=2000&auto=format&fit=crop",
+    image: "https://droplr.com/wp-content/uploads/2020/10/Discord-music-e1635364775454.png",
     techStack: ["Python", "Discord API"],
     link: "https://github.com/nxtArnav-sharma/Discord-Bot",
     github: "https://github.com/nxtArnav-sharma/Discord-Bot",
