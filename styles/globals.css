@@ -79,7 +79,12 @@
   body {
     @apply bg-background text-text-primary antialiased;
     font-feature-settings: "ss01", "ss02", "cv01", "cv02";
-    cursor: none;
+  }
+
+  @media (min-width: 769px) {
+    body {
+      cursor: none;
+    }
   }
 
   /* Mobile Cursor Fix */

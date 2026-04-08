@@ -1,41 +1,58 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { motion, useMotionValue, useSpring } from "framer-motion";
+import React, { useEffect, useState, useRef } from "react";
+import { motion, useMotionValue, useSpring, AnimatePresence } from "framer-motion";
+
+const TRAIL_COUNT = 8; // Number of trail points
 
 export default function CustomCursor() {
   const [isMobile, setIsMobile] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
-
-  // Motion values for smooth cursor tracking
+  
+  // Mouse position motion values
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
-  // Spring physics for the ring (trailing effect)
-  const ringX = useSpring(mouseX, { stiffness: 500, damping: 28 });
-  const ringY = useSpring(mouseY, { stiffness: 500, damping: 28 });
+  // Smooth dot physics
+  const dotX = useSpring(mouseX, { stiffness: 1000, damping: 50 });
+  const dotY = useSpring(mouseY, { stiffness: 1000, damping: 50 });
+
+  // State for trail points
+  const [trail, setTrail] = useState<{ x: number; y: number; id: number }[]>([]);
+  const trailIdCounter = useRef(0);
 
   useEffect(() => {
-    // Check if device is mobile
     const checkMobile = () => {
       setIsMobile(window.innerWidth < 768);
     };
+    
     checkMobile();
     window.addEventListener("resize", checkMobile);
 
-    // Track mouse movement
     const handleMouseMove = (e: MouseEvent) => {
       mouseX.set(e.clientX);
       mouseY.set(e.clientY);
+
+      // Update trail points
+      if (!isMobile) {
+        setTrail((prev) => {
+          const newPoint = { 
+            x: e.clientX, 
+            y: e.clientY, 
+            id: trailIdCounter.current++ 
+          };
+          const updatedTrail = [newPoint, ...prev].slice(0, TRAIL_COUNT);
+          return updatedTrail;
+        });
+      }
     };
 
-    // Global hover detection for interactive elements
     const handleMouseOver = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
       const isInteractive = 
         target.closest('button') || 
         target.closest('a') || 
-        target.closest('.group') || // Our project cards use .group
+        target.closest('.group') ||
         window.getComputedStyle(target).cursor === 'pointer';
       
       setIsHovered(!!isInteractive);
@@ -49,28 +66,41 @@ export default function CustomCursor() {
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("mouseover", handleMouseOver);
     };
-  }, [mouseX, mouseY]);
+  }, [isMobile, mouseX, mouseY]);
 
   if (isMobile) return null;
 
   return (
-    <>
-      {/* Cursor Dot - Instant tracking */}
-      <motion.div
-        className="fixed top-0 left-0 w-2 h-2 bg-accent rounded-full pointer-events-none z-[9999] -translate-x-1/2 -translate-y-1/2"
-        style={{ x: mouseX, y: mouseY }}
-      />
+    <div className="fixed inset-0 pointer-events-none z-[9999]">
+      {/* Mouse Trail */}
+      <AnimatePresence>
+        {trail.map((point, index) => (
+          <motion.div
+            key={point.id}
+            initial={{ opacity: 0.35, scale: 1 }}
+            animate={{ opacity: 0, scale: 0.5 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
+            className="absolute w-2 h-2 bg-white rounded-full -translate-x-1/2 -translate-y-1/2"
+            style={{
+              left: point.x,
+              top: point.y,
+              backgroundColor: "rgba(255, 255, 255, 0.35)",
+              filter: `blur(${index * 1.5}px)`,
+            }}
+          />
+        ))}
+      </AnimatePresence>
 
-      {/* Cursor Ring - Spring/Trailing effect */}
+      {/* Main Cursor Dot */}
       <motion.div
-        className="fixed top-0 left-0 w-8 h-8 border border-accent rounded-full pointer-events-none z-[9999] -translate-x-1/2 -translate-y-1/2"
-        style={{ x: ringX, y: ringY }}
+        className="fixed top-0 left-0 w-2 h-2 bg-white rounded-full -translate-x-1/2 -translate-y-1/2"
+        style={{ x: dotX, y: dotY }}
         animate={{
-          scale: isHovered ? 1.5 : 1,
-          backgroundColor: isHovered ? "rgba(var(--accent-rgb), 0.1)" : "transparent",
+          scale: isHovered ? 2.5 : 1,
         }}
-        transition={{ duration: 0.2 }}
+        transition={{ type: "spring", stiffness: 300, damping: 20 }}
       />
-    </>
+    </div>
   );
 }
