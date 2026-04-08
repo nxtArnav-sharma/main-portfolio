@@ -2,7 +2,6 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import Button from "@/components/ui/Button";
 import HeroScene from "@/components/three/HeroScene";
 
 const containerVariants = {
@@ -65,8 +64,20 @@ export default function Hero() {
 
           {/* 4. Buttons */}
           <motion.div variants={itemVariants} className="flex flex-wrap gap-spacing-md">
-            <Button variant="primary">View My Work</Button>
-            <Button variant="secondary">Contact Me</Button>
+            <a
+              href="#about"
+              aria-label="View My Work"
+              className="inline-flex items-center justify-center px-8 py-4 rounded-full bg-accent text-white font-medium transition-all duration-300 hover:bg-accent/90 hover:scale-105"
+            >
+              View My Work
+            </a>
+            <a
+              href="mailto:sharma.arnavsh6@gmail.com"
+              aria-label="Send Email"
+              className="inline-flex items-center justify-center px-8 py-4 rounded-full border border-white/10 bg-white/5 text-text-primary font-medium transition-all duration-300 hover:bg-white/10 hover:scale-105"
+            >
+              Contact Me
+            </a>
           </motion.div>
         </motion.div>
       </div>
