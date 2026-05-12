@@ -51,8 +51,8 @@ export const projects: Project[] = [
     description: "Advanced third-person combat prototype in Unity featuring modular architecture, custom animation systems, and dynamic enemy AI.",
     image: "/combat-system.png",
     techStack: ["C#", "Unity", "NavMesh", "URP"],
-    link: "https://github.com/nxtArnav-sharma/Modular-Combat-System",
-    github: "https://github.com/nxtArnav-sharma/Modular-Combat-System",
+    link: "https://github.com/nxtArnav-sharma/MCS-Prototype",
+    github: "https://github.com/nxtArnav-sharma/MCS-Prototype",
   },
   {
     id: "6",
