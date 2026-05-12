@@ -19,19 +19,19 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
-  title: "Arnav Sharma — Backend Engineer & AI Developer",
-  description: "Portfolio of Arnav Sharma showcasing backend systems, AI tools, and blockchain development.",
-  keywords: ["backend developer", "AI developer", "rust developer", "solana developer", "portfolio"],
+  title: "Arnav Sharma — Backend & Agentic AI Engineer",
+  description: "Portfolio of Arnav Sharma showcasing backend systems, Agentic AI solutions, and cinematic web experiences.",
+  keywords: ["backend developer", "Agentic AI", "AI engineer", "rust developer", "three.js", "portfolio"],
   openGraph: {
-    title: "Arnav Sharma — Backend Engineer & AI Developer",
-    description: "Portfolio of Arnav Sharma showcasing backend systems, AI tools, and blockchain development.",
+    title: "Arnav Sharma — Backend & Agentic AI Engineer",
+    description: "Portfolio of Arnav Sharma showcasing backend systems, Agentic AI solutions, and cinematic web experiences.",
     images: ["/og-image.png"],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Arnav Sharma — Backend Engineer & AI Developer",
-    description: "Portfolio of Arnav Sharma showcasing backend systems, AI tools, and blockchain development.",
+    title: "Arnav Sharma — Backend & Agentic AI Engineer",
+    description: "Portfolio of Arnav Sharma showcasing backend systems, Agentic AI solutions, and cinematic web experiences.",
     images: ["/og-image.png"],
   },
   icons: {

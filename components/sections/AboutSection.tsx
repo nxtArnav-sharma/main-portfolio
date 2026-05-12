@@ -8,6 +8,8 @@ const skills = [
   "Rust",
   "Golang",
   "Python",
+  "LLM APIs",
+  "Agentic AI",
   "Node.js",
   "Next.js",
   "Solana",
@@ -69,7 +71,7 @@ export default function AboutSection() {
                 transition={{ duration: 0.6, delay: 0.1 }}
                 className="section-title"
               >
-                Backend Developer & <br /> Systems Engineer
+                Backend Developer & <br /> AI Systems Engineer
               </motion.h2>
             </div>
 

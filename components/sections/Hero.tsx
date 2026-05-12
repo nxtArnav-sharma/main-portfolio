@@ -59,7 +59,7 @@ export default function Hero() {
 
           {/* 3. Description */}
           <motion.p variants={itemVariants} className="body-text max-w-2xl mb-spacing-lg">
-            I design scalable backend systems, developer tools, and modern web infrastructure.
+            I design scalable backend systems, agentic AI solutions, and modern web infrastructure.
           </motion.p>
 
           {/* 4. Buttons */}
