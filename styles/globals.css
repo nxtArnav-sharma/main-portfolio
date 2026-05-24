@@ -19,6 +19,9 @@
   --accent: #6366f1;
   --accent-rgb: 99, 102, 241;
   --accent-foreground: #ffffff;
+  --font-geist-sans: "Geist Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-geist-mono: "Geist Mono", "Fira Code", ui-monospace, SFMono-Regular, monospace;
+
 
   /* Spacing Scale */
   --spacing-xs: 0.5rem;

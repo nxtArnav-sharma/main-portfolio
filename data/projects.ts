@@ -49,7 +49,7 @@ export const projects: Project[] = [
     id: "5",
     title: "Modular Combat System",
     description: "Advanced third-person combat prototype in Unity featuring modular architecture, custom animation systems, and dynamic enemy AI.",
-    image: "/combat-system.png",
+    image: "/mcs-hero.jpg",
     techStack: ["C#", "Unity", "NavMesh", "URP"],
     link: "https://github.com/nxtArnav-sharma/MCS-Prototype",
     github: "https://github.com/nxtArnav-sharma/MCS-Prototype",
@@ -72,4 +72,14 @@ export const projects: Project[] = [
     link: "https://github.com/nxtArnav-sharma/binance-trading-bot",
     github: "https://github.com/nxtArnav-sharma/binance-trading-bot",
   },
+  {
+    id: "8",
+    title: "Taskflow",
+    description: "A professional team task management application built with Node.js, Express, and PostgreSQL. Designed for speed and simplicity in team collaboration.",
+    image: "/taskflow.png",
+    techStack: ["Node.js", "Express", "PostgreSQL", "Team Collaboration"],
+    link: "https://team-task-manager-production-2272.up.railway.app/",
+    github: "https://github.com/nxtArnav-sharma/Team-Task-Manager",
+  },
 ];
+

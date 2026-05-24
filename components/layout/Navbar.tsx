@@ -11,10 +11,12 @@ function cn(...inputs: ClassValue[]) {
 }
 
 const navLinks = [
+  { name: "Open Source", href: "#opensource" },
   { name: "Work", href: "#works" },
   { name: "About", href: "#about" },
   { name: "Contact", href: "#contact" },
 ];
+
 
 export default function Navbar() {
   const [isHidden, setIsHidden] = useState(false);
