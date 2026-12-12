@@ -1,192 +1,21 @@
-# 🚀 Arnav Sharma — Developer Portfolio
+# Arnav Sharma | Engineering portfolio
 
-> A modern, cinematic developer portfolio built with Next.js, Tailwind CSS, and Framer Motion.  
-Designed to showcase projects, skills, and technical expertise with a premium UI/UX experience.
+Next.js App Router, TypeScript and Three.js. Run `npm ci` then `npm run dev`. Use `npm run lint` and `npm run build` before shipping.
 
----
+## Editing
 
-## ✨ Live Preview
+- `app/page.tsx` holds the introduction, YugabyteDB pull request and contact links.
+- `data/projects.ts` controls project details and display order. The homepage features the first five projects. The /projects page shows the full collection. Both use the same slideshow with arrow buttons, keyboard navigation, swipes and optional eight-second autoplay. Add local screenshots to `public`.
+- `components/three/sky.ts` renders the four scenes on one WebGL2 canvas. The shader blends cloud, moon, dawn and snow textures using the measured section offsets. A single instanced mesh per model handles the flock. Motion pauses with the user control or reduced motion preference. Text and navigation work independently of the renderer.
+- `components/layout/Navbar.tsx` handles section links, the full-screen menu and opt-in wind sound. No audio files or external APIs are required.
+- Set `NEXT_PUBLIC_SITE_URL` to override the existing Vercel origin for social previews.
+- Run `graphify update .` after changing code. The local project map and report live in `graphify-out/` and stay out of Git.
 
-🌐 **Live Site**  
-[CLICK HERE](https://arnavsharma-pi-orpin.vercel.app/)
+## Design and sources
 
----
+Adapted from the supplied MotionSites Northline Migration brief. The portfolio uses native scroll and direct section links to keep projects accessible. MotionSites button feedback uses a 200 ms opacity transition. The [React Bits Decrypted Text](https://reactbits.dev/text-animations/decrypted-text) effect is simplified for the section counter. The review followed [Unslop by Damir Sokolovsky](https://heydamir.design/unslop).
 
-# 🧠 About This Project
-
-This portfolio was designed to feel **smooth, modern, and interactive**, inspired by award-winning developer portfolios.
-
-The goal was to build a **minimal yet powerful personal brand site** that highlights:
-
-• Projects  
-• Technical skills  
-• Developer experience  
-• Contact information  
-
-while maintaining a **premium animation-driven user experience**.
-
----
-
-# ⚡ Features
-
-### 🎨 Premium UI/UX
-- Dark-first modern design
-- Glassmorphism navigation
-- Cinematic smooth scrolling
-- Interactive project cards
-
-### 🎬 Motion & Interactions
-- 3D tilt project cards
-- Parallax image motion
-- Framer Motion animations
-- Smooth inertia scrolling
-
-### 📱 Fully Responsive
-- Mobile-first layout
-- Optimized typography
-- Responsive grid system
-
-### 🚀 Performance Optimized
-- Image optimization via Next.js
-- Code splitting
-- Lighthouse optimized
-
----
-
-# 🛠 Tech Stack
-
-| Technology | Usage |
-|-----------|------|
-| Next.js | React framework |
-| Tailwind CSS | Styling |
-| Framer Motion | Animations |
-| Lenis | Smooth scrolling |
-| TypeScript | Type safety |
-| Lucide | Icons |
-| Vercel | Deployment |
-
----
-
-# 📂 Project Structure
-
-```
-app/
-   layout.tsx
-   page.tsx
-
-components/
-   layout/
-      Navbar.tsx
-      Footer.tsx
-   works/
-      ProjectCard.tsx
-   utils/
-      SmoothScroll.tsx
-
-data/
-   projects.ts
-
-styles/
-   globals.css
-```
-
----
-
-# 🧩 Key Components
-
-### Navbar
-Floating glassmorphism navigation with scroll-aware animation.
-
-### Project Cards
-Interactive **3D tilt cards** with:
-
-• Hover glow  
-• Parallax image motion  
-• GitHub & Live preview links  
-
-### Smooth Scroll
-Implemented using **Lenis** for cinematic inertia scrolling.
-
----
-
-# 🚀 Getting Started
-
-Clone the repository
-
-```bash
-git clone https://github.com/nxtArnav-sharma/main-portfolio.git
-```
-
-Navigate into the project
-
-```bash
-cd main-portfolio
-```
-
-Install dependencies
-
-```bash
-npm install
-```
-
-Run the development server
-
-```bash
-npm run dev
-```
-
-Open in browser
-
-```
-http://localhost:3000
-```
-
----
-
-# 🌍 Deployment
-
-The project is optimized for deployment on **Vercel**.
-
-Deploy in seconds:
-
-1. Push repository to GitHub  
-2. Import project on Vercel  
-3. Click **Deploy**
-
----
-
-# 📸 Future Improvements
-
-• Blog section  
-• Project filtering  
-• Interactive timeline  
-• AI chatbot assistant  
-• Performance analytics
-
----
-
-# 👨‍💻 Author
-
-**Arnav Sharma**
-
-Backend Developer • Systems Engineer • AI Enthusiast
-
-GitHub  
-https://github.com/nxtArnav-sharma
-
-LinkedIn  
-(Add your LinkedIn here)
-
----
-
-# ⭐ Support
-
-If you like this project:
-
-⭐ Star the repository  
-🍴 Fork it  
-🧠 Use it for inspiration
-
----
-
-> Built with passion, curiosity, and caffeine.
+- Sky, moon, dawn and ice textures from the four Higgs image URLs in the supplied brief, in that order. [Bird models](https://github.com/MahumSamar/sky-creatures-models/tree/v1) from the same brief. Confirm redistribution rights for these third-party assets before publishing.
+- HourForge dashboard from [the project documentation](https://github.com/nxtArnav-sharma/Hour-Forge/blob/HEAD/docs/preview/Dashboard.png). Other project images from this repository.
+- TaskFlow request diagram made with [stack-diagram](https://github.com/caru-ini/stack-diagram). Express logo from Devicon. Prisma and PostgreSQL logos from SVGL.
+- Exo 2 via Fontsource. Interface icons by Lucide.

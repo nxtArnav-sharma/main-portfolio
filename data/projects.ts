@@ -1,85 +1,95 @@
-export interface Project {
-  id: string;
+export type Project = {
   title: string;
+  repo?: string;
+  stack: string;
   description: string;
-  image: string;
-  techStack: string[];
-  link: string;
-  github?: string;
-}
-
+  image?: string;
+  demo?: string;
+};
 export const projects: Project[] = [
   {
-    id: "1",
-    title: "SKYNET Agentic AI",
-    description: "Advanced Agentic AI system built using Python and LLM APIs for autonomous natural language processing and complex task execution.",
-    image: "/SKYNET.webp",
-    techStack: ["Python", "AI", "LLM", "Agents"],
-    link: "https://github.com/nxtArnav-sharma/SKYNET-AI",
-    github: "https://github.com/nxtArnav-sharma/SKYNET-AI",
+    title: "HourForge",
+    repo: "Hour-Forge",
+    stack: "Electron · TypeScript",
+    description:
+      "A Windows tray app for planning Steam sessions. Search for a game, set a play schedule and keep track of breaks and playtime.",
+    image: "hourforge.webp",
+    demo: "https://github.com/nxtArnav-sharma/Hour-Forge/releases",
   },
   {
-    id: "2",
-    title: "Medistock 2.0",
-    description: "Healthcare backend system for medicine inventory and hospital supply tracking, ensuring efficient resource management.",
-    image: "https://images.unsplash.com/photo-1584982751601-97dcc096659c?q=80&w=2000&auto=format&fit=crop",
-    techStack: ["Node.js", "Express", "MongoDB"],
-    link: "https://github.com/nxtArnav-sharma/MediStock_PRO",
-    github: "https://github.com/nxtArnav-sharma/MediStock_PRO",
+    title: "SKYNET",
+    repo: "SKYNET-AI",
+    stack: "Python · LLMs",
+    description:
+      "An AI assistant with a web interface. Give it a voice command to generate a file or automate a task. The Python backend coordinates the request and the assistant can speak its response.",
+    image: "SKYNET.webp",
   },
   {
-    id: "3",
-    title: "Discord Admin Bot",
-    description: "Automated moderation and administration bot for Discord servers, featuring robust command systems and user management.",
-    image: "https://droplr.com/wp-content/uploads/2020/10/Discord-music-e1635364775454.png",
-    techStack: ["Python", "Discord API"],
-    link: "https://github.com/nxtArnav-sharma/Discord-Bot",
-    github: "https://github.com/nxtArnav-sharma/Discord-Bot",
+    title: "TaskFlow",
+    repo: "Team-Task-Manager",
+    stack: "Node.js · PostgreSQL",
+    description:
+      "A shared task board with project memberships, assignments and role permissions. Express handles requests and Prisma reads and writes to PostgreSQL.",
+    image: "taskflow.png",
   },
   {
-    id: "4",
-    title: "VEIL",
-    description: "A cinematic, atmospheric browser-based game inspired by INSIDE. Features procedural animations, volumetric lighting, and a deep, moody environment built with React Three Fiber.",
-    image: "/veil.png",
-    techStack: ["React", "Three.js", "R3F", "Framer Motion"],
-    link: "https://github.com/nxtArnav-sharma/VEIL",
-    github: "https://github.com/nxtArnav-sharma/VEIL",
-  },
-  {
-    id: "5",
-    title: "Modular Combat System",
-    description: "Advanced third-person combat prototype in Unity featuring modular architecture, custom animation systems, and dynamic enemy AI.",
-    image: "/mcs-hero.jpg",
-    techStack: ["C#", "Unity", "NavMesh", "URP"],
-    link: "https://github.com/nxtArnav-sharma/MCS-Prototype",
-    github: "https://github.com/nxtArnav-sharma/MCS-Prototype",
-  },
-  {
-    id: "6",
     title: "Productr",
-    description: "A full-stack product management web application that allows businesses to manage their product catalog with secure authentication and real-time visibility controls.",
-    image: "/Productr.png",
-    techStack: ["React", "Node.js", "Express", "PostgreSQL", "Full Stack"],
-    link: "https://productr-chi.vercel.app/login",
-    github: "https://github.com/nxtArnav-sharma/Productr",
+    repo: "Productr",
+    stack: "React · MongoDB",
+    description:
+      "A product catalog with email verification and publishing controls. An in-memory store lets developers run the app without setting up MongoDB.",
+    image: "Productr.png",
+    demo: "https://productr-chi.vercel.app",
   },
   {
-    id: "7",
-    title: "Binance Futures Trading Bot",
-    description: "A Python-based CLI trading bot for Binance Futures Testnet (USDT-M), supporting automated MARKET and LIMIT order placement.",
-    image: "/Binance.png",
-    techStack: ["Python", "Binance API", "CLI", "Trading"],
-    link: "https://github.com/nxtArnav-sharma/binance-trading-bot",
-    github: "https://github.com/nxtArnav-sharma/binance-trading-bot",
+    title: "Discord Giveaway Bot",
+    repo: "DiscordGiveawayBot",
+    stack: "Node.js · SQLite",
+    description:
+      "A self-hosted Discord bot that saves active giveaways in SQLite. After a restart it reconciles the timers so hosts can pick up where they left off.",
   },
   {
-    id: "8",
-    title: "Taskflow",
-    description: "A professional team task management application built with Node.js, Express, and PostgreSQL. Designed for speed and simplicity in team collaboration.",
-    image: "/taskflow.png",
-    techStack: ["Node.js", "Express", "PostgreSQL", "Team Collaboration"],
-    link: "https://team-task-manager-production-2272.up.railway.app/",
-    github: "https://github.com/nxtArnav-sharma/Team-Task-Manager",
+    title: "MediStock",
+    repo: "MediStock_PRO",
+    stack: "Express · MongoDB",
+    description:
+      "A medicine inventory system for tracking hospital supplies. The API uses Express for validation and Mongoose for storing inventory records.",
+  },
+  {
+    title: "Image Captioning",
+    repo: "CODSOFT",
+    stack: "Python · Deep learning",
+    description:
+      "An internship project that generates captions from images. The repository also includes a tic-tac-toe opponent that searches moves with minimax and alpha-beta pruning.",
+  },
+  {
+    title: "VEIL",
+    stack: "React · Three.js",
+    description:
+      "A browser game experiment with procedural animation, volumetric lighting and a landscape built in React Three Fiber.",
+    image: "veil.png",
+  },
+  {
+    title: "Modular Combat System",
+    repo: "MCS-Prototype",
+    stack: "C# · Unity",
+    description:
+      "A third-person Unity prototype exploring how character animation, enemy navigation and gameplay logic fit together.",
+    image: "mcs-hero.jpg",
+  },
+  {
+    title: "Futures Testnet CLI",
+    repo: "binance-trading-bot",
+    stack: "Python · Binance API",
+    description:
+      "A command-line tool for testing market and limit orders on the Binance Futures test network.",
+    image: "Binance.png",
+  },
+  {
+    title: "Discord Admin Bot",
+    repo: "Discord-Bot",
+    stack: "Node.js · Discord.js",
+    description:
+      "An update to the open-source DBot project with slash commands for moderation, support tickets and community activities.",
   },
 ];
-
