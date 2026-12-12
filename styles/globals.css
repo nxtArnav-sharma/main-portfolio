@@ -1,5 +1,36 @@
-@tailwind base;
-@tailwind utilities;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+button,
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+button {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  letter-spacing: inherit;
+}
+svg,
+img,
+canvas {
+  display: block;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 
 :root {
   --edge: clamp(24px, 3.5vw, 74px);

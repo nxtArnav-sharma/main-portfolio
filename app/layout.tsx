@@ -14,7 +14,6 @@ export const metadata: Metadata = {
   description:
     "Explore Arnav Sharma’s work in backend engineering, desktop applications, AI agents and distributed databases.",
   openGraph: { images: ["/portfolio.jpg"] },
-  icons: { icon: "/favicon.svg" },
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (

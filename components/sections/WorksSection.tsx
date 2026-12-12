@@ -71,9 +71,11 @@ export default function WorksSection({ all = false }: { all?: boolean }) {
             {all ? "All projects" : "Selected work"}
           </Heading>
           {all ? (
-            <Link href="/#works">
+            // Native fragment navigation avoids a duplicated #works on cached routes.
+            // eslint-disable-next-line @next/next/no-html-link-for-pages
+            <a href="/#works">
               <ArrowLeft /> Portfolio
-            </Link>
+            </a>
           ) : (
             <Link href="/projects">
               All {projects.length} projects <ArrowUpRight />
